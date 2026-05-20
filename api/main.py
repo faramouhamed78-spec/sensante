@@ -1,8 +1,9 @@
 # api/main.py
 # SenSante API - Assistant pre-diagnostic medical
-# Lab 3 - Integration de Modeles IA - ESP/UCAD
+# Lab 3 + Lab 4 (ajout CORS) - Integration de Modeles IA - ESP/UCAD
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 import joblib
 import numpy as np
@@ -46,7 +47,22 @@ app = FastAPI(
 
 
 # =============================================================================
-# CHARGEMENT DU MODELE (une seule fois au demarrage)
+# ÉTAPE 6 (Lab 4) : CONFIGURATION CORS
+# Permet au frontend (index.html) d'appeler l'API depuis le navigateur
+# Sans ce middleware, le navigateur bloque la requête fetch()
+# =============================================================================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],      # En dev : accepter toutes les origines
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# =============================================================================
+# CHARGEMENT DU MODELE (une seule fois au démarrage)
 # =============================================================================
 
 print("Chargement du modele...")
@@ -144,6 +160,7 @@ def predict(patient: PatientInput):
         confiance = "faible"
 
     # 5. Message selon le diagnostic
+    #    Les clés correspondent exactement aux classes du modèle
     messages = {
         "paludisme": "Suspicion de paludisme. Consultez un medecin rapidement.",
         "grippe":    "Suspicion de grippe. Repos et hydratation recommandes.",
