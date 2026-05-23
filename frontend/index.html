@@ -1,25 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
 
-<!-- ============================================================
-     ÉTAPE 1 : HEAD - Métadonnées + chargement Tailwind CSS
-     ============================================================ -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SenSante - Pre-diagnostic</title>
-  <!-- Tailwind CSS via CDN : pas d'installation nécessaire -->
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<!-- ============================================================
-     ÉTAPE 2 : BODY - Fond gris clair, hauteur minimale plein écran
-     ============================================================ -->
 <body class="bg-gray-50 min-h-screen">
 
-  <!-- ============================================================
-       ÉTAPE 2 : HEADER - Barre de navigation bleue
-       ============================================================ -->
+  <!-- HEADER -->
   <header class="bg-blue-600 text-white py-4 shadow-lg">
     <div class="max-w-4xl mx-auto px-4">
       <h1 class="text-2xl font-bold">🏥 SenSante</h1>
@@ -27,47 +18,27 @@
     </div>
   </header>
 
-  <!-- ============================================================
-       ÉTAPE 2 : MAIN - Contenu principal
-       grid-cols-1 = 1 colonne sur mobile
-       md:grid-cols-2 = 2 colonnes sur desktop
-       ============================================================ -->
+  <!-- MAIN -->
   <main class="max-w-4xl mx-auto px-4 py-8">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-      <!-- ==========================================================
-           ÉTAPE 3 : FORMULAIRE - Colonne gauche
-           Chaque champ a un id unique utilisé par le JavaScript
-           ========================================================== -->
+      <!-- COLONNE GAUCHE : FORMULAIRE -->
       <div id="form-section" class="bg-white rounded-xl shadow-md p-6">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">
-          Symptomes du patient
-        </h2>
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Symptomes du patient</h2>
 
         <!-- Age -->
         <div class="mb-3">
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Age
-          </label>
-          <input
-            type="number"
-            id="age"
+          <label class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+          <input type="number" id="age"
             class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-            placeholder="Ex: 28"
-            min="0"
-            max="120"
-          >
+            placeholder="Ex: 28" min="0" max="120">
         </div>
 
         <!-- Sexe -->
         <div class="mb-3">
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Sexe
-          </label>
-          <select
-            id="sexe"
-            class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-          >
+          <label class="block text-sm font-medium text-gray-700 mb-1">Sexe</label>
+          <select id="sexe"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
             <option value="F">Feminin</option>
             <option value="M">Masculin</option>
           </select>
@@ -75,65 +46,42 @@
 
         <!-- Temperature -->
         <div class="mb-3">
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Temperature (°C)
-          </label>
-          <input
-            type="number"
-            id="temperature"
-            step="0.1"
+          <label class="block text-sm font-medium text-gray-700 mb-1">Temperature (°C)</label>
+          <input type="number" id="temperature" step="0.1"
             class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-            placeholder="Ex: 38.5"
-            min="35"
-            max="42"
-          >
+            placeholder="Ex: 38.5" min="35" max="42">
         </div>
 
-        <!-- Tension systolique -->
+        <!-- Tension -->
         <div class="mb-3">
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Tension systolique
-          </label>
-          <input
-            type="number"
-            id="tension_sys"
+          <label class="block text-sm font-medium text-gray-700 mb-1">Tension systolique</label>
+          <input type="number" id="tension_sys"
             class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-            placeholder="Ex: 120"
-            min="60"
-            max="250"
-          >
+            placeholder="Ex: 120" min="60" max="250">
         </div>
 
-        <!-- Symptomes (checkboxes) -->
-        <!-- Adaptés au dataset réel : toux, fatigue, maux_tete, frissons, nausee -->
+        <!-- Symptomes checkboxes -->
         <div class="mb-3">
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            Symptomes
-          </label>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Symptomes</label>
           <div class="space-y-2">
             <label class="flex items-center">
-              <input type="checkbox" id="toux"
-                class="rounded text-blue-600 mr-2">
+              <input type="checkbox" id="toux" class="rounded text-blue-600 mr-2">
               <span class="text-gray-700">Toux</span>
             </label>
             <label class="flex items-center">
-              <input type="checkbox" id="fatigue"
-                class="rounded text-blue-600 mr-2">
+              <input type="checkbox" id="fatigue" class="rounded text-blue-600 mr-2">
               <span class="text-gray-700">Fatigue</span>
             </label>
             <label class="flex items-center">
-              <input type="checkbox" id="maux_tete"
-                class="rounded text-blue-600 mr-2">
+              <input type="checkbox" id="maux_tete" class="rounded text-blue-600 mr-2">
               <span class="text-gray-700">Maux de tete</span>
             </label>
             <label class="flex items-center">
-              <input type="checkbox" id="frissons"
-                class="rounded text-blue-600 mr-2">
+              <input type="checkbox" id="frissons" class="rounded text-blue-600 mr-2">
               <span class="text-gray-700">Frissons</span>
             </label>
             <label class="flex items-center">
-              <input type="checkbox" id="nausee"
-                class="rounded text-blue-600 mr-2">
+              <input type="checkbox" id="nausee" class="rounded text-blue-600 mr-2">
               <span class="text-gray-700">Nausee</span>
             </label>
           </div>
@@ -141,13 +89,9 @@
 
         <!-- Region -->
         <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Region
-          </label>
-          <select
-            id="region"
-            class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-          >
+          <label class="block text-sm font-medium text-gray-700 mb-1">Region</label>
+          <select id="region"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
             <option value="Dakar">Dakar</option>
             <option value="Thies">Thies</option>
             <option value="Saint-Louis">Saint-Louis</option>
@@ -161,22 +105,14 @@
           </select>
         </div>
 
-        <!-- Bouton Diagnostiquer -->
-        <button
-          onclick="diagnostiquer()"
-          id="btn-diag"
-          class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition duration-200 shadow-md"
-        >
+        <!-- Bouton -->
+        <button onclick="diagnostiquer()" id="btn-diag"
+          class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">
           Diagnostiquer
         </button>
       </div>
-      <!-- FIN ÉTAPE 3 -->
 
-      <!-- ==========================================================
-           ÉTAPE 5 : ZONE RÉSULTAT - Colonne droite
-           Affiche un message d'accueil avant le premier clic
-           Le JavaScript remplacera ce contenu après chaque appel API
-           ========================================================== -->
+      <!-- COLONNE DROITE : RESULTAT -->
       <div id="result-section">
         <div class="bg-white rounded-xl shadow-md p-6 text-center text-gray-400">
           <p class="text-4xl mb-3">🩺</p>
@@ -184,82 +120,55 @@
           <p class="text-sm mt-1">puis cliquez sur Diagnostiquer</p>
         </div>
       </div>
-      <!-- FIN ÉTAPE 5 -->
 
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="text-center text-gray-400 text-sm py-4">
-    SenSante v0.3 &mdash; ESP/UCAD &mdash; L2 GLSI 2026
+    SenSante v0.4 &mdash; ESP/UCAD &mdash; L2 GLSI 2026
   </footer>
 
-
-  <!-- ============================================================
-       ÉTAPE 4 : JAVASCRIPT - Logique fetch() et affichage
-       ============================================================ -->
   <script>
 
-    // ------------------------------------------------------------------
-    // ÉTAPE 4.0 : URL de l'API
-    // Changer cette valeur si l'API tourne ailleurs
-    // ------------------------------------------------------------------
     const API_URL = "http://localhost:8000";
 
-
-    // ------------------------------------------------------------------
-    // ÉTAPE 4.1 : Fonction principale - appelée au clic sur Diagnostiquer
-    // ------------------------------------------------------------------
+    // ----------------------------------------------------------------
+    // FONCTION PRINCIPALE : appelle /predict
+    // ----------------------------------------------------------------
     async function diagnostiquer() {
-
-      // 1. Récupérer les valeurs du formulaire
-      //    Les ids correspondent exactement aux champs HTML définis à l'étape 3
       const patient = {
-        age         : parseInt(document.getElementById("age").value),
-        sexe        : document.getElementById("sexe").value,
-        temperature : parseFloat(document.getElementById("temperature").value),
-        tension_sys : parseInt(document.getElementById("tension_sys").value),
-        toux        : document.getElementById("toux").checked,
-        fatigue     : document.getElementById("fatigue").checked,
-        maux_tete   : document.getElementById("maux_tete").checked,
-        frissons    : document.getElementById("frissons").checked,
-        nausee      : document.getElementById("nausee").checked,
-        region      : document.getElementById("region").value
+        age:         parseInt(document.getElementById("age").value),
+        sexe:        document.getElementById("sexe").value,
+        temperature: parseFloat(document.getElementById("temperature").value),
+        tension_sys: parseInt(document.getElementById("tension_sys").value),
+        toux:        document.getElementById("toux").checked,
+        fatigue:     document.getElementById("fatigue").checked,
+        maux_tete:   document.getElementById("maux_tete").checked,
+        frissons:    document.getElementById("frissons").checked,
+        nausee:      document.getElementById("nausee").checked,
+        region:      document.getElementById("region").value
       };
 
-      // 2. Validation côté client : champs obligatoires
       if (!patient.age || !patient.temperature || !patient.tension_sys) {
         afficherErreur("Veuillez remplir tous les champs (age, temperature, tension).");
         return;
       }
 
-      // 3. Afficher le spinner pendant l'attente
       afficherChargement();
 
       try {
-        // 4. Envoyer la requête POST à l'API
         const response = await fetch(API_URL + "/predict", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(patient)
         });
 
-        // 5. Vérifier le code HTTP de la réponse
         if (!response.ok) {
           const err = await response.json();
-          throw new Error(
-            err.detail
-              ? JSON.stringify(err.detail)
-              : "Erreur serveur"
-          );
+          throw new Error(err.detail ? JSON.stringify(err.detail) : "Erreur serveur");
         }
 
-        // 6. Lire le JSON de la réponse
         const resultat = await response.json();
-
-        // 7. Afficher le résultat avec code couleur
         afficherResultat(resultat);
 
       } catch (error) {
@@ -267,37 +176,30 @@
       }
     }
 
-
-    // ------------------------------------------------------------------
-    // ÉTAPE 4.2a : Afficher le spinner de chargement
-    // ------------------------------------------------------------------
+    // ----------------------------------------------------------------
+    // AFFICHER CHARGEMENT
+    // ----------------------------------------------------------------
     function afficherChargement() {
       const section = document.getElementById("result-section");
       section.innerHTML = `
         <div class="bg-white rounded-xl shadow-md p-6 text-center">
           <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
           <p class="text-gray-500">Analyse en cours...</p>
-        </div>
-      `;
+        </div>`;
     }
 
-
-    // ------------------------------------------------------------------
-    // ÉTAPE 4.2b : Afficher le résultat avec code couleur
-    // Les clés correspondent aux classes retournées par le modèle :
-    // "paludisme", "grippe", "typhoide", "sain"
-    // ------------------------------------------------------------------
+    // ----------------------------------------------------------------
+    // AFFICHER RESULTAT + appel automatique a /explain (Lab 5)
+    // ----------------------------------------------------------------
     function afficherResultat(r) {
 
-      // Codes couleur par diagnostic
       const couleurs = {
-        paludisme : { bg: "bg-red-100",    text: "text-red-800",    bar: "bg-red-500",    badge: "bg-red-500",    emoji: "🦟" },
-        grippe    : { bg: "bg-orange-100", text: "text-orange-800", bar: "bg-orange-500", badge: "bg-orange-500", emoji: "🤧" },
-        typhoide  : { bg: "bg-yellow-100", text: "text-yellow-800", bar: "bg-yellow-500", badge: "bg-yellow-500", emoji: "🌡️" },
-        sain      : { bg: "bg-green-100",  text: "text-green-800",  bar: "bg-green-500",  badge: "bg-green-500",  emoji: "✅" }
+        paludisme: { bg: "bg-red-100",    text: "text-red-800",    bar: "bg-red-500",    badge: "bg-red-500",    emoji: "🦟" },
+        grippe:    { bg: "bg-orange-100", text: "text-orange-800", bar: "bg-orange-500", badge: "bg-orange-500", emoji: "🤧" },
+        typhoide:  { bg: "bg-yellow-100", text: "text-yellow-800", bar: "bg-yellow-500", badge: "bg-yellow-500", emoji: "🌡️" },
+        sain:      { bg: "bg-green-100",  text: "text-green-800",  bar: "bg-green-500",  badge: "bg-green-500",  emoji: "✅" }
       };
 
-      // Fallback si le diagnostic ne correspond à aucune clé
       const c   = couleurs[r.diagnostic] || couleurs["sain"];
       const pct = Math.round(r.probabilite * 100);
 
@@ -307,7 +209,7 @@
 
           <h2 class="text-xl font-bold text-gray-800 mb-4">Resultat</h2>
 
-          <!-- Diagnostic principal -->
+          <!-- Diagnostic -->
           <div class="${c.bg} rounded-lg p-4 mb-4">
             <p class="text-sm text-gray-600">Diagnostic :</p>
             <p class="text-2xl font-bold ${c.text} uppercase mt-1">
@@ -315,21 +217,19 @@
             </p>
           </div>
 
-          <!-- Barre de probabilité -->
+          <!-- Barre de probabilite -->
           <div class="mb-4">
             <div class="flex justify-between mb-1">
               <span class="text-sm text-gray-600">Probabilite</span>
               <span class="text-sm font-bold ${c.text}">${pct}%</span>
             </div>
             <div class="w-full bg-gray-200 rounded-full h-3">
-              <div
-                class="${c.bar} h-3 rounded-full transition-all duration-500"
-                style="width: ${pct}%">
-              </div>
+              <div class="${c.bar} h-3 rounded-full transition-all duration-500"
+                style="width: ${pct}%"></div>
             </div>
           </div>
 
-          <!-- Badge de confiance -->
+          <!-- Badge confiance -->
           <div class="flex items-center gap-2 mb-3">
             <span class="${c.badge} text-white text-xs px-2 py-1 rounded-full">
               ${r.confiance}
@@ -337,33 +237,80 @@
             <span class="text-sm text-gray-600">confiance</span>
           </div>
 
-          <!-- Message de recommandation -->
+          <!-- Message recommandation -->
           <div class="bg-gray-50 rounded-lg p-3">
             <p class="text-sm text-gray-700">${r.message}</p>
           </div>
 
-        </div>
-      `;
+        </div>`;
+
+      // LAB 5 : appeler /explain automatiquement apres l'affichage
+      demanderExplication(r);
     }
 
+    // ----------------------------------------------------------------
+    // LAB 5 : appelle /explain et affiche l'explication LLM
+    // ----------------------------------------------------------------
+    async function demanderExplication(diagnostic_data) {
+      const explainData = {
+        diagnostic:  diagnostic_data.diagnostic,
+        probabilite: diagnostic_data.probabilite,
+        age:         parseInt(document.getElementById("age").value),
+        sexe:        document.getElementById("sexe").value,
+        temperature: parseFloat(document.getElementById("temperature").value),
+        region:      document.getElementById("region").value
+      };
 
-    // ------------------------------------------------------------------
-    // ÉTAPE 4.2c : Afficher un message d'erreur
-    // ------------------------------------------------------------------
+      // Ajouter le placeholder "Generation en cours..."
+      const explDiv = document.createElement("div");
+      explDiv.id = "explication-zone";
+      explDiv.innerHTML = `
+        <div class="mt-4 bg-purple-50 rounded-lg p-4 border border-purple-200">
+          <p class="text-sm text-purple-600 font-medium mb-2">Explication (Llama 3)</p>
+          <p class="text-gray-500 text-sm animate-pulse">Generation en cours...</p>
+        </div>`;
+
+      // Accrocher le placeholder au bloc blanc du resultat
+      const section = document.getElementById("result-section");
+      section.querySelector(".bg-white").appendChild(explDiv);
+
+      try {
+        const response = await fetch(API_URL + "/explain", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(explainData)
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          explDiv.innerHTML = `
+            <div class="mt-4 bg-purple-50 rounded-lg p-4 border border-purple-200">
+              <p class="text-sm text-purple-600 font-medium mb-2">Explication (Llama 3)</p>
+              <p class="text-gray-700 text-sm leading-relaxed">${result.explication}</p>
+            </div>`;
+        }
+
+      } catch (error) {
+        explDiv.innerHTML = `
+          <div class="mt-4 bg-gray-50 rounded-lg p-3">
+            <p class="text-gray-400 text-sm">Explication non disponible.</p>
+          </div>`;
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // AFFICHER ERREUR
+    // ----------------------------------------------------------------
     function afficherErreur(msg) {
       const section = document.getElementById("result-section");
       section.innerHTML = `
         <div class="bg-red-50 border border-red-200 rounded-xl p-6">
           <p class="text-red-700 font-medium">⚠️ ${msg}</p>
-          <p class="text-red-500 text-sm mt-2">
-            Verifiez votre connexion et reessayez.
-          </p>
-        </div>
-      `;
+          <p class="text-red-500 text-sm mt-2">Verifiez votre connexion et reessayez.</p>
+        </div>`;
     }
 
   </script>
-  <!-- FIN ÉTAPE 4 -->
 
 </body>
 </html>
